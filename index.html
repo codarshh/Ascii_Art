@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AsciiLab — Neo-Swiss Canvas Specimen Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Persistent Swiss Structural Top Bar -->
+    <header class="swiss-header">
+      <div class="header-left">
+        <button type="button" class="brand-lockup" id="brandHomeBtn" aria-label="Return to overview">
+          <span class="brand-block">
+            <img src="assets/logo.jpg" alt="AsciiLab logo" class="brand-logo-img" />
+          </span>
+          <span class="brand-name-wrap">
+            <span class="brand-title">Ascii<em class="editorial-italic">Lab</em></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Primary View Switcher -->
+      <nav class="primary-nav" aria-label="Primary application views">
+        <button type="button" class="primary-nav-btn active" id="navOverviewBtn" data-view-target="landingView"
+          aria-current="page">
+          <span class="nav-code">00</span>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="primary-nav-btn" id="navWorkspaceBtn" data-view-target="workspaceView">
+          <span class="nav-code">01</span>
+          <span>Workspace</span>
+        </button>
+        <button type="button" class="primary-nav-btn" id="specsModalBtn">
+          <span class="nav-code">02</span>
+          <span>Specs</span>
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="theme-pill-toggle" id="themeToggleBtn" role="switch" aria-checked="false"
+          aria-label="Toggle dark theme" title="Switch Paper / Ink theme">
+          <span class="theme-icon-sun" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.5" stroke="none" />
+              <line x1="12" y1="2" x2="12" y2="5" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+              <line x1="4.93" y1="4.93" x2="7.05" y2="7.05" />
+              <line x1="16.95" y1="16.95" x2="19.07" y2="19.07" />
+              <line x1="2" y1="12" x2="5" y2="12" />
+              <line x1="19" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="19.07" x2="7.05" y2="16.95" />
+              <line x1="16.95" y1="7.05" x2="19.07" y2="4.93" />
+            </svg>
+          </span>
+          <span class="theme-icon-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z" />
+              <polygon points="18,4 18.8,6.2 21,6.5 19.3,7.9 19.8,10.1 18,8.9 16.2,10.1 16.7,7.9 15,6.5 17.2,6.2" />
+            </svg>
+          </span>
+          <span class="theme-pill-thumb" aria-hidden="true"></span>
+        </button>
+        <span class="status-pill" id="engineStatus">Ready</span>
+      </div>
+    </header>
+
+    <!-- VIEW 00: EDITORIAL NEO-SWISS LANDING HERO -->
+    <section class="view-panel view-landing active" id="landingView" aria-label="Studio overview">
+      <div class="swiss-ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>CLIENT-SIDE HTML5 CANVAS</span>
+          <span class="ticker-sep">//</span>
+          <span>UNSHARP EDGE KERNEL</span>
+          <span class="ticker-sep">//</span>
+          <span>FLOYD-STEINBERG HALFTONE</span>
+          <span class="ticker-sep">//</span>
+          <span>REC. 709 INTENSITY MATRIX</span>
+          <span class="ticker-sep">//</span>
+          <span>ZERO SERVER LATENCY</span>
+          <span class="ticker-sep">//</span>
+          <span>CLIENT-SIDE HTML5 CANVAS</span>
+          <span class="ticker-sep">//</span>
+          <span>UNSHARP EDGE KERNEL</span>
+          <span class="ticker-sep">//</span>
+          <span>FLOYD-STEINBERG HALFTONE</span>
+          <span class="ticker-sep">//</span>
+          <span>REC. 709 INTENSITY MATRIX</span>
+          <span class="ticker-sep">//</span>
+          <span>ZERO SERVER LATENCY</span>
+          <span class="ticker-sep">//</span>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <!-- Left Asymmetric Editorial Column -->
+        <div class="hero-main">
+          <h1 class="hero-display">
+            TURN PIXELS INTO
+            <span class="hero-italic">typographic</span>
+            ARCHITECTURE.
+          </h1>
+
+          <p class="hero-lead">
+            Make ASCII art creation simple, accessible, and fun while bringing the charm of classic text-based art into a
+            modern creative experience.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-electric btn-brutal" id="heroLaunchBtn">
+              <span>Enter Studio Workspace</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <button type="button" class="btn btn-coral btn-brutal-subtle" id="heroWebcamBtn">
+              <span>Open Camera</span>
+            </button>
+          </div>
+
+          <!-- Editorial Feature Index Strips -->
+          <div class="hero-index-strip">
+            <div class="index-cell">
+              <span class="cell-num">01</span>
+              <h3>Progressive Scaling</h3>
+              <p>Multi-step canvas halving preserves crisp contours across 40–260 char grids.</p>
+            </div>
+            <div class="index-cell">
+              <span class="cell-num">02</span>
+              <h3>Optical Sharpening</h3>
+              <p>3&times;3 unsharp convolution plus 1st–99th percentile auto-levels.</p>
+            </div>
+            <div class="index-cell">
+              <span class="cell-num">03</span>
+              <h3>Press Export</h3>
+              <p>Instant clipboard copy, plain `.TXT` output, or ligature-free `.PNG` plates.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Asymmetric Interactive Specimen Poster -->
+        <div class="hero-aside">
+          <div class="hero-specimen-box">
+            <div class="specimen-box-bar">
+              <span>FIG. 01 — LIVE MATRIX</span>
+              <span class="lime-dot">ACTIVE</span>
+            </div>
+            <pre class="hero-ascii-art" aria-hidden="true">                                                         -::::::--          :-:::::-:.
+ -%#%-.  -%#%-.    +##%+.    =####:                     .@@@@@@@@@.        :#@@@@@@@%=
+ -@@@=.  -@@@=.    #@@@#.    +@@@@:                     .%%%#%@@@@.        .+%%%%@@@%=
+ -@@@=.  -@@@=.    #@@@*.    =%@@@:                          =@@@@.             :@@@%=
+ -@@@=.  -@@@=.    #@@@*.    =%@@@:        ..::...           =@@@@.             :@@@%=              ..:::..
+ -@@@=.  =@@@=.    #@@@*.    =%@@@:     :*%@@@@@@@#-         =@@@@.             :@@@%=            =#@@@@@@@#=
+ :#*#-.  :#**-     #@@@*.    =%@@@:    =@@@@@@@@@@@@+.       =@@@@.             :@@@%=           #@@@@@@@@@@@%
+                   #@@@@@@@@@@@@@@:   =@@@@-    :%@@@+       =@@@@.             :@@@%=          #@@@%-   -%@@@#
+                   #@@@@@@@@@@@@@@:  :#@@@=      -@@@#-      =@@@@.             :@@@%=         -@@@%=     =%@@@:
+                   #@@@#:....+%@@@:  -%@@@@@@@@@@@@@@%-      =@@@@.             :@@@%=         +@@@#:     :#@@@=
+                   #@@@*.    =%@@@:  =%@@@@@@@@@@@@@@@=      =@@@@.             :@@@%=         +@@@#:     :#@@@+
+                   #@@@*.    =%@@@:  -#@@@-                  =@@@@.             :@@@%=         -@@@%-     -%@@@-
+                   #@@@*.    =%@@@:  .+@@@%:        -:       -@@@@=             .@@@@*          @@@@*.   .*@@@@
+                   #@@@*.    =%@@@:   :#@@@@@*==+#@@@+       :*@@@@@%%%%+        #@@@@@%%%%+.   -%@@@@#+#@@@@@-
+                   %@@@#.    +@@@@:    .+%@@@@@@@@@@@+        .*@@@@@@@@*        .+@@@@@@@@*.    :*@@@@@@@@@*:
+                   ::::.     .::::         -*#%%#*-.              .:::::.            .:::::.        :+%%%+:
+
+
+                  . .            . .                                       :#@@@@@@@@+                   .#@@@%      . .     . .
+                .*@@@-         :*@@@-                                      :#@@@@@@@%=                    *@@@#     -@@@*.  -@@@+.
+                .-@@@-         :#@@%.                                           :%@@%=                    *@@@#     :@@@+.  :@@@+.
+                 :@@@+.        :%@@*.        ..                      ..         :@@@%=               .    *@@@#     :@@@+.  :@@@+.
+                 .@@@*. :%%%+. -@@@+.    :#%@@@@%#:        .*%%%+ +%@@@%%-      :@@@%=           .+%@@@%+.*@@@#     :@@@+.  :@@@+.
+                 .#@@#: =@@@%: -@@@-   :#@@@@@@@@@@*:      :#@@@#@@@@@@@@=.     :@@@%=          :%@@@@@@@%%@@@#     :@%@+.  :@%@=.
+                  *@@%:.*@@@@- -@@@:  -%@@@#=::=%@@@#:     .#@@@@@*=:::-#=.     :@@@%=          %@@@%*::+@@@@@#
+                  =@@@-:%@%@@+:=@@@. .+@@@%.    .@@@@+     .#@@@@:              :@@@%=         =@@@@+    =%@@@#
+                  :@@@=-@@-%@#==@@%  -#@@@+      *@@@*:    .#@@@#               :@@@%=         *@@@#:    .*@@@#
+                   @@@*+@@ +@@*+@@*  -#@@@-      +@@@#:    .#@@@*               :@@@%=         *@@@*:     *@@@#
+                   %@@%%@# :%@%%@@=  -#@@@+      *@@@*:    .#@@@*               :@@@%=         *@@@#:    .*@@@#
+                   *@@@@%=  #@@@@@:  .+@@@%.    .@@@@+     .#@@@*               .@@@@+         -@@@%+    =%@@@#
+                   =@@@@%.  +%@@@@.   -%@@@%=.:=%@@@#:     .#@@@*                %@@@@*-::-.    %@@@%+..=@@@@@#
+                   -@@@@#   :#@@@@     :#@@@@@@@@@@*:      :#@@@*                :%@@@@@@@@*.   :%@@@@@@@#%@@@%
+                   .%@@%=    *@@%#       :#@@@@@@#.        :*@@%*                  -*%%@@@@+.     +%@@@@=.+@@%#
+                                                                                                     .</pre>
+            <div class="specimen-box-footer">
+              <button type="button" class="hero-drop-trigger" id="heroUploadBtn">
+                <span class="mono-meta">QUICK DROP / UPLOAD</span>
+                <strong>Select JPG, PNG, or WEBP &uarr;</strong>
+              </button>
+            </div>
+          </div>
+
+          <!-- Swiss Specification Matrix Table -->
+          <div class="swiss-table-wrap">
+            <div class="table-caption">ENGINE TELEMETRY // CAPABILITIES</div>
+            <table class="swiss-table">
+              <tbody>
+                <tr>
+                  <th>INTENSITY</th>
+                  <td>0.2126 R + 0.7152 G + 0.0722 B</td>
+                </tr>
+                <tr>
+                  <th>MEASURE</th>
+                  <td>40 &ndash; 260 CHARS / ROW</td>
+                </tr>
+                <tr>
+                  <th>COLOR</th>
+                  <td>MONOCHROME + FULL-RGB SPANS</td>
+                </tr>
+                <tr>
+                  <th>DITHER</th>
+                  <td>FLOYD-STEINBERG 7/3/5/1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 01: CREATIVE NEO-SWISS WORKSPACE -->
+    <main class="view-panel view-workspace hidden" id="workspaceView">
+      <div class="workspace-layout">
+        <!-- Left Exposed Architectural Tool Rail -->
+        <aside class="tool-rail" aria-label="Studio section quick jump">
+          <button type="button" class="rail-btn active" data-stage-target="stage-1" title="01 Source">
+            <span class="rail-num">01</span>
+            <span class="rail-label">IN</span>
+          </button>
+          <button type="button" class="rail-btn" data-stage-target="stage-2" title="02 Character Ramp">
+            <span class="rail-num">02</span>
+            <span class="rail-label">RAMP</span>
+          </button>
+          <button type="button" class="rail-btn" data-stage-target="stage-3" title="03 Optics & Tone">
+            <span class="rail-num">03</span>
+            <span class="rail-label">TONE</span>
+          </button>
+          <button type="button" class="rail-btn" data-stage-target="stage-4" title="04 Ink & Finish">
+            <span class="rail-num">04</span>
+            <span class="rail-label">INK</span>
+          </button>
+          <button type="button" class="rail-btn" data-stage-target="stage-5" title="05 Export Proof">
+            <span class="rail-num">05</span>
+            <span class="rail-label">OUT</span>
+          </button>
+        </aside>
+
+        <!-- Center Focal Proof Canvas -->
+        <section class="preview-panel active-mobile-pane" id="previewStage" aria-label="ASCII art preview">
+          <div class="preview-toolbar">
+            <div class="preview-stats">
+              <span class="plate-badge">SPECIMEN PROOF</span>
+              <span class="stat-chip" id="gridDims">0 &times; 0 chars</span>
+              <span class="stat-chip muted" id="totalChars">0 characters</span>
+            </div>
+
+            <div class="toolbar-actions">
+              <div class="rotate-controls" role="group" aria-label="Rotate image">
+                <button
+                  type="button"
+                  class="icon-btn"
+                  id="rotateLeftBtn"
+                  title="Rotate 90° left"
+                  aria-label="Rotate 90 degrees counter-clockwise"
+                  disabled
+                >
+                  &#8634;
+                </button>
+                <span class="rotate-readout" id="rotateReadout">0&deg;</span>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  id="rotateRightBtn"
+                  title="Rotate 90° right"
+                  aria-label="Rotate 90 degrees clockwise"
+                  disabled
+                >
+                  &#8635;
+                </button>
+              </div>
+
+              <div class="zoom-controls" role="group" aria-label="Preview zoom controls">
+                <button type="button" class="icon-btn" id="zoomOutBtn" title="Zoom out (-)" aria-label="Zoom out">
+                  &minus;
+                </button>
+                <span class="zoom-readout" id="zoomReadout">100%</span>
+                <button type="button" class="icon-btn" id="zoomInBtn" title="Zoom in (+)" aria-label="Zoom in">
+                  +
+                </button>
+                <button type="button" class="btn-chip" id="zoomFitBtn" title="Fit ASCII art to viewport">
+                  Fit
+                </button>
+                <button type="button" class="btn-chip" id="zoomResetBtn" title="Reset zoom to 100%">
+                  1:1
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-viewport" id="previewViewport">
+            <div class="stage-watermark" aria-hidden="true">ASCII // 01</div>
+
+            <!-- Neo-Swiss Asymmetric Empty State -->
+            <div class="empty-state" id="emptyState">
+              <div class="empty-poster-grid">
+                <div class="empty-poster-left">
+                  <div class="empty-rule" aria-hidden="true">
+                    <span>EMPTY PLATE</span>
+                  </div>
+                  <pre class="empty-ascii" aria-hidden="true">    _      ____     ____   ___   ___
+   / \    / ___|   / ___| |_ _| |_ _|
+  / _ \   \___ \  | |      | |   | |
+ / ___ \   ___) | | |___   | |   | |
+/_/   \_\ |____/   \____| |___| |___|</pre>
+                </div>
+                <div class="empty-poster-right">
+                  <span class="lime-tag">AWAITING INPUT</span>
+                  <h3>Prepare a <em class="editorial-italic">Specimen</em></h3>
+                  <p>
+                    Drop a JPG, PNG, or WEBP plate in the inspector, capture from your camera viewfinder, or render our
+                    studio sample.
+                  </p>
+                  <div class="empty-actions">
+                    <button type="button" class="btn btn-electric btn-brutal" id="emptyUploadBtn">Select Image</button>
+                    <button type="button" class="btn btn-paper btn-brutal-subtle" id="emptySampleBtn">Load Studio
+                      Sample</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rendered ASCII Output -->
+            <pre id="asciiOutput" class="ascii-output hidden" aria-live="polite"></pre>
+          </div>
+        </section>
+
+        <!-- Right Parameter Inspector Column -->
+        <aside class="controls-panel" id="controlsPanel" aria-label="ASCII conversion controls">
+          <!-- 01. Source Input Deck -->
+          <section class="inspector-section stage-source" id="stage-1">
+            <div class="section-header">
+              <div class="section-title-group">
+                <span class="section-index">01</span>
+                <h2>Image Source</h2>
+              </div>
+              <button type="button" class="btn-link" id="sampleBtn" title="Cycle through the 3 studio sample images">
+                Load Specimen
+              </button>
+            </div>
+
+            <div class="source-deck">
+              <div class="drop-zone" id="dropZone" tabindex="0" role="button"
+                aria-label="Upload image via click or drag and drop">
+                <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                  hidden />
+                <span class="corner-mark tl" aria-hidden="true"></span>
+                <span class="corner-mark br" aria-hidden="true"></span>
+                <p class="drop-zone-kicker">DROP PLATE</p>
+                <p class="drop-zone-title">Drop JPG, PNG, or WEBP here</p>
+                <p class="drop-zone-sub">or <span class="accent-text">select a file</span></p>
+              </div>
+
+              <div class="source-bottom-row" id="sourceBottomRow">
+                <button type="button" class="btn btn-coral viewfinder-btn" id="webcamBtn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 7l-7 5 7 5V7z" />
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                  </svg>
+                  <span>Camera</span>
+                </button>
+
+                <!-- Loaded Source Metadata with Remove (×) Trigger -->
+                <div class="source-meta hidden" id="sourceMeta">
+                  <img id="sourceThumb" alt="Loaded image thumbnail" />
+                  <div class="source-meta-info">
+                    <span class="source-name" id="sourceName">image.png</span>
+                    <span class="source-dims" id="sourceDims">0 &times; 0 px</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="source-clear-btn"
+                    id="clearSourceBtn"
+                    title="Remove uploaded image"
+                    aria-label="Remove uploaded image"
+                  >
+                    &times;
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Webcam Live Preview Panel -->
+            <div class="webcam-panel hidden" id="webcamPanel">
+              <div class="video-frame">
+                <video id="webcamVideo" autoplay playsinline muted></video>
+                <span class="live-badge">REC / LIVE</span>
+              </div>
+              <div class="webcam-controls">
+                <button type="button" class="btn btn-electric btn-brutal" id="captureBtn">
+                  Capture Frame
+                </button>
+                <button type="button" class="btn btn-paper" id="stopCameraBtn">
+                  Cancel
+                </button>
+              </div>
+            </div>
+
+            <!-- Error / Permission Notice -->
+            <div class="alert-banner hidden" id="errorBanner" role="alert">
+              <span class="alert-icon" aria-hidden="true">!</span>
+              <p id="errorMessage"></p>
+              <button type="button" class="alert-close" id="dismissErrorBtn" aria-label="Dismiss message">
+                &times;
+              </button>
+            </div>
+          </section>
+
+          <!-- 02. Character Ramp (Inverted Ink Band) -->
+          <section class="inspector-section stage-ramp" id="stage-2">
+            <div class="section-header">
+              <div class="section-title-group">
+                <span class="section-index">02</span>
+                <h2>Character Ramp</h2>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="charsetPreset">Typeface Preset</label>
+              <select id="charsetPreset" class="select-input">
+                <option value="@%#*+=-:. ">Standard (@%#*+=-:. )</option>
+                <option value="@#W$9876543210?!abc;:+=-,._ ">Balanced (16+ tones)</option>
+                <option value="$@B%8&amp;WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\|()1{}[]?-_+~&lt;&gt;i!lI;:,&quot;^`'. ">
+                  Detailed (70-char ramp)
+                </option>
+                <option value="█▓▒░ ">Blocks (█▓▒░ )</option>
+                <option value="01">Binary (01)</option>
+                <option value="#-. ">Minimal (#-. )</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="customCharset">Glyph Sequence (Darkest &rarr; Lightest)</label>
+                <span class="char-count" id="charsetLength">10 chars</span>
+              </div>
+              <input type="text" id="customCharset" class="text-input mono glyph-bar" value="@%#*+=-:. "
+                placeholder="e.g. @%#*+=-:. " spellcheck="false" autocomplete="off" />
+              <p class="field-hint">
+                Order glyphs from densest to lightest. Toggle Invert for light paper.
+              </p>
+            </div>
+          </section>
+
+          <!-- 03. Optics & Tone Mixing Console -->
+          <section class="inspector-section stage-optics" id="stage-3">
+            <div class="section-header">
+              <div class="section-title-group">
+                <span class="section-index">03</span>
+                <h2>Optics &amp; Tone</h2>
+              </div>
+              <button type="button" class="btn-link coral-link" id="resetAdjustmentsBtn">Reset</button>
+            </div>
+
+            <div class="console-faders">
+              <div class="slider-group">
+                <div class="label-row">
+                  <label for="widthSlider">Measure (Chars / Line)</label>
+                  <output for="widthSlider" id="widthValue" class="value-badge">120</output>
+                </div>
+                <input type="range" id="widthSlider" min="40" max="260" step="1" value="120" />
+              </div>
+
+              <div class="slider-group">
+                <div class="label-row">
+                  <label for="sharpnessSlider">Edge Sharpness</label>
+                  <output for="sharpnessSlider" id="sharpnessValue" class="value-badge">40</output>
+                </div>
+                <input type="range" id="sharpnessSlider" min="0" max="100" step="1" value="40" />
+              </div>
+
+              <div class="slider-group">
+                <div class="label-row">
+                  <label for="brightnessSlider">Exposure / Brightness</label>
+                  <output for="brightnessSlider" id="brightnessValue" class="value-badge">0</output>
+                </div>
+                <input type="range" id="brightnessSlider" min="-100" max="100" step="1" value="0" />
+              </div>
+
+              <div class="slider-group">
+                <div class="label-row">
+                  <label for="contrastSlider">Tonal Contrast</label>
+                  <output for="contrastSlider" id="contrastValue" class="value-badge">0</output>
+                </div>
+                <input type="range" id="contrastSlider" min="-100" max="100" step="1" value="0" />
+              </div>
+
+              <div class="slider-group">
+                <div class="label-row">
+                  <label for="rotationSlider">Rotation Angle</label>
+                  <output for="rotationSlider" id="rotationValue" class="value-badge">0&deg;</output>
+                </div>
+                <input type="range" id="rotationSlider" min="0" max="360" step="1" value="0" />
+              </div>
+            </div>
+
+            <div class="toggle-grid-2">
+              <label class="toggle-tile" for="autoLevelsToggle">
+                <span class="toggle-tile-head">
+                  <strong>Auto-Levels</strong>
+                  <span class="switch">
+                    <input type="checkbox" id="autoLevelsToggle" checked />
+                    <span class="switch-slider"></span>
+                  </span>
+                </span>
+                <small>Stretch tonal range</small>
+              </label>
+
+              <label class="toggle-tile" for="ditherToggle">
+                <span class="toggle-tile-head">
+                  <strong>Halftone</strong>
+                  <span class="switch">
+                    <input type="checkbox" id="ditherToggle" />
+                    <span class="switch-slider"></span>
+                  </span>
+                </span>
+                <small>Floyd-Steinberg</small>
+              </label>
+            </div>
+          </section>
+
+          <!-- 04. Ink & Finish Matrix -->
+          <section class="inspector-section stage-finish" id="stage-4">
+            <div class="section-header">
+              <div class="section-title-group">
+                <span class="section-index">04</span>
+                <h2>Ink &amp; Finish</h2>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Color Process</span>
+              <div class="segmented-control" role="radiogroup" aria-label="Color Mode">
+                <button type="button" class="segment-btn active" data-color-mode="mono" aria-pressed="true"
+                  id="modeMonoBtn">
+                  Monochrome
+                </button>
+                <button type="button" class="segment-btn" data-color-mode="color" aria-pressed="false"
+                  id="modeColorBtn">
+                  Full-Color
+                </button>
+              </div>
+            </div>
+
+            <div class="finish-split">
+              <div class="field-group" id="monoTintGroup">
+                <span class="field-label">Monochrome Ink</span>
+                <div class="tint-swatches" role="radiogroup" aria-label="Monochrome tint color">
+                  <button type="button" class="swatch-btn active" data-tint="#F5F2EA" title="Warm Paper"
+                    aria-label="Warm Paper" style="--swatch: #F5F2EA; --check: #17191C"></button>
+                  <button type="button" class="swatch-btn" data-tint="#D8F36A" title="Acid Lime" aria-label="Acid Lime"
+                    style="--swatch: #D8F36A; --check: #17191C"></button>
+                  <button type="button" class="swatch-btn" data-tint="#3457FF" title="Electric Blue"
+                    aria-label="Electric Blue" style="--swatch: #3457FF; --check: #F5F2EA"></button>
+                  <button type="button" class="swatch-btn" data-tint="#FF725E" title="Coral" aria-label="Coral"
+                    style="--swatch: #FF725E; --check: #17191C"></button>
+                  <label class="swatch-btn swatch-custom" id="customSwatchBtn" title="Custom ink color"
+                    style="--swatch: var(--paper-well); --check: #17191C">
+                    <input type="color" id="customTintPicker" value="#00E5A3" class="custom-color-input"
+                      aria-label="Choose custom monochrome ink color" />
+                    <span class="custom-plus" aria-hidden="true">+</span>
+                  </label>
+                </div>
+              </div>
+
+              <label class="toggle-tile" for="invertToggle">
+                <span class="toggle-tile-head">
+                  <strong>Invert</strong>
+                  <span class="switch">
+                    <input type="checkbox" id="invertToggle" />
+                    <span class="switch-slider"></span>
+                  </span>
+                </span>
+                <small>Flip light / dark</small>
+              </label>
+            </div>
+          </section>
+
+          <!-- 05. Sticky Export Press Dock -->
+          <section class="inspector-section export-section stage-export" id="stage-5">
+            <div class="section-header">
+              <div class="section-title-group">
+                <span class="section-index">05</span>
+                <h2>Export Proof</h2>
+              </div>
+            </div>
+            <div class="export-grid">
+              <button type="button" class="btn btn-electric btn-brutal" id="copyBtn" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span id="copyBtnLabel">Copy Text</span>
+              </button>
+              <button type="button" class="btn btn-paper btn-brutal-subtle" id="downloadTxtBtn" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+                <span>Save .TXT</span>
+              </button>
+              <button type="button" class="btn btn-paper btn-span-2 btn-brutal-subtle" id="downloadPngBtn" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+                <span>Download Archival .PNG</span>
+              </button>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <!-- Mobile Dual-Tier Bottom Navigation (Mobbin Workspace Pattern) -->
+      <div class="mobile-workspace-dock" role="navigation" aria-label="Mobile workspace view switcher">
+        <button type="button" class="mobile-dock-btn active" id="mobileViewCanvasBtn">
+          Proof Canvas
+        </button>
+        <button type="button" class="mobile-dock-btn" id="mobileViewControlsBtn">
+          Controls Deck
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Neo-Swiss Technical Specs & Presets Modal -->
+  <div class="swiss-modal-backdrop hidden" id="specsModal" role="dialog" aria-modal="true"
+    aria-labelledby="specsModalTitle">
+    <div class="swiss-modal">
+      <div class="swiss-modal-header">
+        <div>
+          <span class="lime-tag">SYSTEM REFERENCE</span>
+          <h2 id="specsModalTitle">Optical &amp; Typographic <em class="editorial-italic">Specifications</em></h2>
+        </div>
+        <button type="button" class="icon-btn modal-close-btn" id="closeSpecsModalBtn"
+          aria-label="Close specifications">
+          &times;
+        </button>
+      </div>
+      <div class="swiss-modal-body">
+        <p class="modal-intro">
+          Every conversion runs locally via HTML5 Canvas. Progressive downsampling halves large plates iteratively
+          before applying a 3&times;3 unsharp mask and Rec. 709 intensity quantization.
+        </p>
+        <table class="swiss-table modal-table">
+          <thead>
+            <tr>
+              <th>PARAMETER</th>
+              <th>ALGORITHM / RANGE</th>
+              <th>NOTES</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Aspect Ratio</th>
+              <td>Measured <code>M</code> glyph ratio</td>
+              <td>Prevents vertical stretching across fonts</td>
+            </tr>
+            <tr>
+              <th>Measure</th>
+              <td>40 &ndash; 260 columns</td>
+              <td>Default 120 columns per row</td>
+            </tr>
+            <tr>
+              <th>Auto-Levels</th>
+              <td>1% &ndash; 99% histogram stretch</td>
+              <td>Maximizes contrast on dim photos</td>
+            </tr>
+            <tr>
+              <th>Dithering</th>
+              <td>Floyd-Steinberg (7/3/5/1)</td>
+              <td>Ideal for Blocks &amp; Binary ramps</td>
+            </tr>
+            <tr>
+              <th>Zoom Gesture</th>
+              <td>Ctrl / Cmd + Scroll</td>
+              <td>Or Fit / 1:1 toolbar controls</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offscreen HTML5 Canvas for Pixel Processing -->
+  <canvas id="workCanvas" class="visually-hidden" aria-hidden="true"></canvas>
+
+  <script src="assets/samples-data.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
